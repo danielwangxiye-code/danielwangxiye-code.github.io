@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 720 1000" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="line" x1="0" y1="0" x2=".35" y2="1">
+      <stop stop-color="#feffff"/><stop offset=".31" stop-color="#9ddaff" stop-opacity=".6"/>
+      <stop offset=".59" stop-color="#d7edff" stop-opacity=".56"/><stop offset="1" stop-color="#feffff"/>
+    </linearGradient>
+    <g id="corner" fill="none" stroke="#d4edff">
+      <path d="M19 127V74Q63 65 74 19H136" stroke-width="1.8"/>
+      <path d="M26 52L52 26 33 33Z M29 69L69 29 54 54Z" stroke-width="1.5"/>
+      <path d="M19 42V19H42 M81 27L112 27 M27 81V112" stroke-width="2"/>
+      <path d="M73 54Q69 68 54 73Q71 70 74 83Q72 71 88 64Q72 69 73 54" stroke="none" fill="#f0faff"/>
+    </g>
+    <g id="stars" fill="#f4fbff">
+      <path d="M-14 0 Q-3 -1 0 -19 Q3 -1 14 0Q3 1 0 19Q-3 1 -14 0"/>
+      <path d="M-24 -3L-20 0 -24 3 -28 0Z M24 -3L20 0 24 3 28 0Z"/>
+      <path d="M-36 0H-54 M36 0H54" stroke="#dceafa" stroke-width="1.4"/>
+    </g>
+  </defs>
+  <g fill="none" stroke="url(#line)" stroke-width="1.8">
+    <path d="M72 19H304 M416 19H648 M701 73V927 M648 981H72 M19 927V73"/>
+    <path d="M116 27H291 M429 27H604 M693 116V884 M604 973H116 M27 884V116" stroke-width=".9" opacity=".56"/>
+  </g>
+  <use xlink:href="#corner"/><use xlink:href="#corner" transform="translate(720 0) scale(-1 1)"/>
+  <use xlink:href="#corner" transform="translate(0 1000) scale(1 -1)"/><use xlink:href="#corner" transform="translate(720 1000) scale(-1 -1)"/>
+  <use xlink:href="#stars" transform="translate(360 27) scale(1 .86)"/>
+  <g transform="translate(360 905)">
+    <path d="M-176 0L-32 -1.5V1.5L-176 0M176 0L32 -1.5V1.5Z" fill="url(#line)"/>
+    <use xlink:href="#stars"/>
+  </g>
+</svg>
