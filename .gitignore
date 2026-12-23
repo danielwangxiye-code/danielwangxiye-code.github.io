@@ -1,0 +1,35 @@
+# Only the page and its deployment files belong in this repository.
+*
+!/.gitignore
+!/.nojekyll
+!/README.md
+!/.github/
+!/.github/workflows/
+!/.github/workflows/pages.yml
+!/scripts/
+!/scripts/pages.mjs
+!/index.html
+!/style.css
+!/sites.js
+!/sky-effects.js
+!/stars.js
+!/clay.js
+!/gallery.js
+!/portfolio.js
+!/art/
+!/art/*.webp
+!/art/*.svg
+!/art/*.woff2
+!/art/OFL.txt
+!/art/Kanit-OFL.txt
+
+# Also ignore these if the list above is widened later.
+.env*
+.openai/
+.npmrc
+*.pem
+*.key
+*.p12
+node_modules/
+dist/
+.DS_Store
