@@ -165,6 +165,10 @@
   window.addEventListener('pageshow',()=>{
     if(history.state?.returnToGames){
       projects.scrollIntoView({behavior:'instant'})
+      // WebKit may apply a late scroll reset if a game opened during smooth scrolling.
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{
+        if(scrollY===0)projects.scrollIntoView({behavior:'instant'})
+      }))
       try{history.replaceState({...history.state,returnToGames:false},'')}catch{}
     }
     schedule()
