@@ -19,6 +19,10 @@
 !/music.js
 !/music-demo.js
 !/music.css
+!/favorites.css
+!/collection.js
+!/favorites.js
+!/art/favorite-*.jpg
 !/art/
 !/art/*.webp
 !/art/*.svg

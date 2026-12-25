@@ -9,6 +9,9 @@
   <link rel="icon" href="art/daniel.svg">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="music.css">
+  <link rel="stylesheet" href="favorites.css">
+  <script defer src="collection.js"></script>
+  <script defer src="favorites.js"></script>
   <script defer src="sites.js"></script>
   <script defer src="sky-effects.js"></script>
   <script defer src="stars.js"></script>
@@ -30,6 +33,7 @@
           <a href="#about">关于我</a>
           <a href="#projects">游戏</a>
           <a href="#music">音乐</a>
+          <a href="#favorites">收藏</a>
         </nav>
         <button id="play" type="button" aria-pressed="false" data-clay-ignore>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path class="start" d="M6.5 4.6q0-2.2 2-1l12 7.4q1.5 1 0 2l-12 7.4q-2 1.2-2-1Z"/><path class="stop" d="M5 6q0-1 1-1h12q1 0 1 1v12q0 1-1 1H6q-1 0-1-1Z"/></svg>
@@ -137,7 +141,35 @@
       </div>
       <a class="music-home" href="#hello" aria-label="回到顶部"><svg viewBox="0 0 24 24"><path d="M12 21V3M4 11l8-8 8 8"/></svg></a>
     </section>
+    <section id="favorites" aria-labelledby="favorites-title">
+      <div class="collection">
+        <header class="collection-head">
+          <div>
+            <div class="collection-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3 12C-3 5 6-2 12 5c6-7 15 0 9 7Z"/></svg>我喜欢的歌 <span id="favorite-total" role="status"></span></div>
+            <h2 id="favorites-title" class="silver" lang="en">Favorites</h2>
+          </div>
+          <label class="collection-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <input id="favorite-search" type="search" aria-label="搜索歌名或歌手" placeholder="搜索歌名或歌手" autocomplete="off">
+          </label>
+        </header>
+        <nav class="collection-pages" aria-label="收藏分页"></nav>
+        <ul id="favorite-grid"></ul>
+        <p id="favorite-empty" hidden>没有匹配的歌，试试其他关键词。<button type="button">查看全部</button></p>
+        <nav class="collection-pages" aria-label="收藏底部分页"></nav>
+        <a class="collection-top" href="#hello">回到顶部 ↑</a>
+      </div>
+    </section>
   </main>
+  <dialog id="cover-detail" aria-labelledby="cover-name">
+    <button class="cover-close" type="button" aria-label="关闭大图">×</button>
+    <img alt="">
+    <div class="cover-caption">
+      <button type="button" aria-label="上一张封面">‹</button>
+      <div><strong id="cover-name"></strong><p></p></div>
+      <button type="button" aria-label="下一张封面">›</button>
+    </div>
+  </dialog>
   <div id="mini" role="group" aria-label="迷你播放器" hidden>
     <a href="#music" aria-label="回到音乐"><span class="mini-disc"><span class="sticker"></span></span><span id="mini-name"></span></a>
     <button type="button" data-toggle aria-label="暂停"><svg viewBox="0 0 24 24"><use href="#i-play"/><use href="#i-pause"/></svg></button>

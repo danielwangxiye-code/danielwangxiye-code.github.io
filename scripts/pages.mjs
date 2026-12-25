@@ -7,12 +7,12 @@ import {Script} from 'node:vm'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const entry = ['index.html', 'style.css', 'sites.js', 'sky-effects.js', 'stars.js',
-  'clay.js', 'gallery.js', 'portfolio.js', 'music.css', 'music-demo.js', 'music.js']
+  'clay.js', 'gallery.js', 'portfolio.js', 'music.css', 'music-demo.js', 'music.js', 'collection.js', 'favorites.js', 'favorites.css']
 const licenses = ['art/OFL.txt', 'art/Kanit-OFL.txt']
 const mime = {
   '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8',
   '.css':'text/css; charset=utf-8', '.txt':'text/plain; charset=utf-8',
-  '.woff2':'font/woff2', '.webp':'image/webp', '.svg':'image/svg+xml'
+  '.woff2':'font/woff2', '.jpg':'image/jpeg', '.webp':'image/webp', '.svg':'image/svg+xml'
 }
 
 function requireFile(path) {
@@ -45,7 +45,7 @@ export function publicFiles(from) {
     if (/(?:src|href)\s*=\s*["']\/|url\(\s*["']?\/|<base\b/i.test(text)) {
       throw Error('Use relative asset paths in ' + name)
     }
-    for (const [path] of text.matchAll(/art\/[\p{L}\p{N}_-]+\.(?:webp|svg|woff2)\b/gu)) art.add(path)
+    for (const [path] of text.matchAll(/art\/[\p{L}\p{N}_-]+\.(?:webp|svg|woff2|jpg)\b/gu)) art.add(path)
   }
   for (const name of [...art].sort()) add(name)
   const html = files.get('index.html').toString('utf8')

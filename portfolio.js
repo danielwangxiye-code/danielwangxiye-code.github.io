@@ -151,7 +151,7 @@
       boy.stop()
       target.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'})
       if(event.detail===0){
-        const focus=target===projects?get('#cards a[href]'):target.querySelector('a,button,[tabindex="0"]')
+        const focus=target===projects?get('#cards a[href]'):target.querySelector('input,a,button,[tabindex="0"]')
         focus?.focus({preventScroll:true})
       } else link.blur()
     })
