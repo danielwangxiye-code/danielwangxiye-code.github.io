@@ -1,0 +1,284 @@
+/* The final section shares the homepage sky. All player UI stays inside it except the queue and compact controls. */
+.masthead nav a { white-space:nowrap }
+@media(max-width:480px) {
+  .masthead { column-gap:3.2vw }
+  .masthead nav { gap:3vw }
+  .masthead nav a { padding-inline:0 }
+}
+@media(max-width:359px) {
+  .masthead { column-gap:2.4vw }
+  .masthead nav { gap:2.3vw }
+  .signature { width:24vw }
+}
+#music {
+  --disc:min(35.5vw,56svh,550px);
+  --gap:min(8vw,138px);
+  --console:min(35vw,510px);
+  position:relative;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  min-height:var(--view); padding: max(28px,var(--safe-top)) 0 max(58px,var(--safe-bottom));
+  gap:clamp(30px,6svh,86px);
+  background:radial-gradient(ellipse at 69% 58%,#020b24a8,transparent 57%);
+}
+.music-icons { position:absolute; width:0; height:0 }
+#music-title { font-size:min(13.4vw,13.5svh,156px) }
+.studio { display:grid; align-items:center; grid-template-columns:var(--disc) var(--console); gap:var(--gap) }
+.turntable {
+  width:100%; aspect-ratio:1; position:relative; isolation:isolate; border-radius:50%;
+  -webkit-tap-highlight-color:transparent;
+}
+.turntable::before {
+  content:''; position:absolute; inset:-14%; z-index:-1;
+  background:radial-gradient(closest-side,#081331 58%,#7dbdff4f 76%,transparent 100%);
+}
+.platter, .vinyl, .sticker, .pin, .mini-disc { display:block; border-radius:50% }
+.platter {
+  position:absolute; inset:0; padding:1.35%;
+  background:conic-gradient(from 13deg,#182946,#e5f7ff 13%,#677da8 18%,#1a2745 25%,#b2deff 37%,#344771 48%,#9ab9e6 63%,#222e50 75%,#f3fcff 86%,#667fa8 91%,#182946);
+  box-shadow:0 0 0 1px #93caff80,0 0 0 4px #061532,0 0 0 5px #a4d2ff85,
+    0 3px 18px #83bfff7a,0 22px 45px #01071ab3,inset 0 0 0 2px #ddefff66;
+}
+.vinyl {
+  position:relative; width:100%; height:100%;
+  background:
+    radial-gradient(circle,transparent 32%,#00071a 32.3%,transparent 33%,transparent 42%,#000411ad 42.5%,#abc8fb33 42.75%,transparent 43%,transparent 55%,#000717c9 55.3%,#8ca6d744 55.65%,transparent 56%,transparent 67%,#040716 67.3%,#141e38 68%,#050918 68.5%),
+    repeating-radial-gradient(circle,#08081788 0 .75px,#c1d1f71c 1.1px,transparent 1.75px, #00051699 2.4px,transparent 3px),
+    repeating-conic-gradient(from -27deg,#070912 0deg,#141e32 13deg,#4c6185 29deg,#243554 34deg,#0f1321 50deg,#070913 75deg,#1a2033 103deg,#36425e 122deg,#1e2c49 131deg,#080912 159deg,#070912 180deg);
+  box-shadow:inset 0 0 0 2px #000413,inset 0 0 0 3px #5a7199;
+}
+.sticker {
+  position:absolute; inset:29%;
+  background:var(--album-art,url('art/moonlake.svg')) center / cover;
+  box-shadow:0 0 0 1px #a8c9fd99,0 0 0 5px #0a0d18,0 0 0 6px #5f718a91,inset 0 1px 9px #05163490;
+}
+.pin {
+  position:absolute; inset:48.35%; background:radial-gradient(circle at 35% 26%,#fff 3%,#bcd4ed 38%,#435576 66%,#162241);
+  box-shadow:0 1px 2px 1.5px #02081c,0 0 0 3px #ffffff5e;
+}
+.arm {
+  position:absolute; top:-1%; right:-6.3%; width:21%; aspect-ratio:112/304;
+  background:url('art/arm.svg') center / contain no-repeat;
+  transform-origin:62.5% 15.79%; transform:rotate(-19deg);
+  transition:transform .7s cubic-bezier(.24,.68,.21,1);
+  filter:drop-shadow(4px 6px 4px #0008209c);
+}
+.listener {
+  position:absolute; bottom:-6%; left:-12%; width:41%; aspect-ratio:420/460;
+  background:url('art/clay-blink.webp') center bottom / 100% auto no-repeat;
+  filter:drop-shadow(0 8px 10px #020b26a8); transform-origin:50% 96%; rotate:-8deg;
+}
+.listener::before {
+  content:''; position:absolute; bottom:-2%; width:84%; left:8%; height:6%;
+  background:radial-gradient(ellipse,#81c3ffb3,transparent 70%); z-index:-1;
+}
+.headset { position:absolute; inset:0; background:url('art/headphones.svg') center / contain no-repeat }
+.notes { position:absolute; width:33%; height:auto; top:-16%; left:0; color:#bdeaff; filter:drop-shadow(0 0 5px #549fff) }
+.vinyl,.mini-disc { animation:turn 14s linear infinite paused }
+@keyframes turn { to {transform:rotate(360deg)} }
+@keyframes sway { to { rotate:4deg; translate:0 -2% } }
+@keyframes music-pulse { to { transform:scaleY(.32) } }
+body.listening .vinyl,body.listening .mini-disc { animation-play-state:running }
+body.listening .arm { transform:rotate(12deg) }
+body.listening .listener { animation:sway 1.22s ease-in-out infinite alternate }
+body.listening .notes { animation:float 1.9s ease-in-out infinite }
+.console {
+  min-width:0; position:relative;
+  text-shadow:0 2px 10px #021133;
+  --ice:#b1deff;
+}
+.station { display:flex; align-items:center; gap:.8em; font:500 clamp(13px,1.05vw,16px)/1 Kanit,sans-serif; letter-spacing:.23em; color:var(--ice) }
+.meters { display:flex; align-items:center; gap:3px; height:20px }
+.meters i { background:currentColor; width:2.5px; height:42%; border-radius:3px; box-shadow:0 0 7px #92ccff88 }
+.meters i:nth-child(2) { height:84%; --delay:-.44s }
+.meters i:nth-child(3) { height:100%; --delay:-.26s }
+.meters i:nth-child(4) { height:68%; --delay:-.61s }
+.meters i:nth-child(5) { height:48%; --delay:-.19s }
+.listening .meters i { animation:music-pulse .38s ease-in-out var(--delay,0s) infinite alternate }
+#track-title,#artist,#mini-name,.song-text>* { overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+#track-title { margin:clamp(10px,1.7svh,21px) 0 5px; font-size:clamp(32px,3.5vw,60px); line-height:1.22; letter-spacing:.045em; color:#fff }
+#artist { font-size:clamp(15px,1.18vw,20px); letter-spacing:.06em; color:#bed2ed }
+#verses { margin:clamp(15px,3.5svh,38px) 0; height:6em; overflow:hidden; font-size:clamp(15px,1.2vw,20px); letter-spacing:.04em; line-height:2; }
+#verse-lines { position:relative; transition:transform .32s ease; color:#a1b5d4 }
+#verse-lines p { line-height:1.35; padding:.325em 0; white-space:pre-line; overflow-wrap:anywhere; transition:color .25s }
+#verse-lines .current { color:white; font-weight:600; text-shadow:0 0 14px #7fb4ffaf }
+#verses.off { visibility:hidden }
+.timeline { margin:0 0 2px; position:relative }
+#music input[type=range] {
+  display:block; min-width:0; margin:0; height:26px;
+  appearance:none; -webkit-appearance:none;
+  background:linear-gradient(90deg,#a4cdff,#e3f6ff var(--fill,0%),#abc4f25c var(--fill,0%)) left center / 100% 4px no-repeat;
+  cursor:pointer; accent-color:white; touch-action:pan-y;
+}
+#seek { width:100% }
+#music input::-webkit-slider-thumb { appearance:none; width:var(--thumb,12px); height:var(--thumb,12px); border-radius:50%; background:#fff; box-shadow:0 0 10px #98ceff }
+#music input::-moz-range-thumb { width:var(--thumb,12px); height:var(--thumb,12px); border-radius:50%; border:0; background:white; box-shadow:0 0 10px #98ceff }
+.times { display:flex; justify-content:space-between; color:#c4d6ef; font:500 13px/1 Kanit,sans-serif; font-variant-numeric:tabular-nums }
+.transport,.utilities,#mini,#mini a,#queue header,.music-home {
+  display:flex; align-items:center;
+}
+.transport { justify-content:space-between; padding:0 7%; margin:clamp(4px,1.4svh,18px) 0 clamp(14px,3svh,32px) }
+.console button,#mini button,#queue button,.music-home {
+  display:flex; align-items:center; justify-content:center; min-width:40px; min-height:40px;
+  border-radius:50%; transition:background-color .2s,color .2s,box-shadow .2s,scale .2s;
+}
+.transport button { color:#f3f8ff; width:46px; height:46px }
+.transport svg { width:26px; height:26px }
+#music-shuffle,#music-repeat { color:#b3c4df; position:relative }
+#music-shuffle svg,#music-repeat svg { width:22px; height:22px }
+#music-shuffle[aria-pressed=true],#music-repeat[aria-pressed=true],#show-lyrics[aria-pressed=true] { color:#9edfff; filter:drop-shadow(0 0 6px #62acff8f) }
+.transport [aria-pressed=true]::after { content:''; width:4px; height:4px; position:absolute; bottom:3px; background:currentColor; border-radius:50% }
+#music-play {
+  height:clamp(60px,5.1vw,78px); width:clamp(60px,5.1vw,78px); color:#0c1b3a;
+  background:linear-gradient(150deg,#fff 20%,#e3f2ff 60%,#9bbbf8);
+  box-shadow:inset 0 0 0 2px #ffffff8c,0 0 25px #74bbff63,0 4px 14px #050c28ab;
+}
+#music-play svg { width:44%; height:44% }
+body:not(.listening) [href="#i-pause"],.listening [href="#i-play"],
+#music-repeat[aria-pressed=false] .once,#mute[aria-pressed=false] .crossed { display:none }
+#mute[aria-pressed=true] { --sound:none }
+.sound { display:var(--sound,block) }
+.utilities { gap:clamp(5px,1vw,20px); color:#d1e2fb; font-size:14px }
+.utilities button { flex:none; gap:7px }
+#music #volume { width:32%; --thumb:10px; margin-right:auto }
+#show-lyrics span { border:1.6px solid; border-radius:5px; font:600 12px/17px system-ui,sans-serif; width:20px }
+#music-list { border-radius:24px; padding:0 .45em; letter-spacing:.03em }
+#music-list svg { width:22px; height:22px }
+#music-status { position:absolute; top:calc(100% + 10px); line-height:1.6; font-size:13px; color:#cfe4ff }
+.music-home { position:absolute; right:var(--gutter); bottom:max(4%,var(--safe-bottom)); border:1px solid var(--line); width:44px; height:44px }
+@media (hover:hover) {
+  .console button:hover,#mini button:hover,#queue button:hover,.music-home:hover { background-color:#a0cbff28; color:white }
+  #music-play:hover { scale:1.06; box-shadow:0 0 32px #88c6ff96 }
+  .turntable:hover .platter { filter:brightness(1.08) }
+}
+.console button:active,#mini button:active { scale:.94 }
+#mini,#queue {
+  color:var(--ink); background:linear-gradient(140deg,#152e57f5,#0b1433fa);
+  border:1px solid #c5e0ff63; box-shadow:inset 0 1px 3px #fff2,0 10px 44px #02081ca6;
+  -webkit-backdrop-filter:blur(24px); backdrop-filter:blur(24px);
+}
+#mini {
+  gap:0; position:fixed; right:var(--gutter); bottom:max(16px,calc(12px + var(--safe-bottom)));
+  border-radius:50px; padding:7px 8px; z-index:6;
+}
+#mini a { gap:10px; margin-right:8px }
+#mini-name { font-size:14px; max-width:min(160px,28vw) }
+#mini-hide { color:#b1c5e5 }
+.mini-disc {
+  position:relative; width:42px; height:42px;
+  background:repeating-conic-gradient(#03061b,#3e5279 50deg,#04061b 90deg);
+  border:1px solid #bedaffaa;
+}
+.mini-disc .sticker { inset:20%; box-shadow:none }
+#mini.over-hero { bottom:max(calc(var(--safe-bottom) + 104px),calc(5.4svh + clamp(50px,4.65vw,80px) + 22px)) }
+#mini.over-games { bottom:auto; top:3svh }
+#queue { position:fixed; width:min(440px,92vw); max-height:85dvh; padding:0; border-radius:25px }
+#queue[open] { display:flex; flex-direction:column }
+#queue::backdrop { background:#01051acc; -webkit-backdrop-filter:blur(9px); backdrop-filter:blur(9px) }
+#queue header { padding:19px 22px 13px; gap:12px }
+#queue h3 { margin:0; font-size:21px; letter-spacing:.06em }
+#track-count { color:#acc6ee; font-size:14px }
+#close-queue { margin-left:auto }
+#tracks { padding:6px 12px 16px; overflow-y:auto; overscroll-behavior:contain }
+#tracks button { border:0; border-radius:14px; text-align:left; justify-content:flex-start; width:100%; gap:13px; padding:10px 13px; background-color:transparent }
+#tracks button:focus-visible { outline-offset:-2px }
+#tracks button:hover { background:#eff9ff0c }
+#tracks [aria-pressed=true] { background:#95c3ff25; color:#c6e9ff }
+.song-icon { flex:none; width:44px; height:44px; background:center / cover; border-radius:9px }
+.song-text { display:grid; flex:1; min-width:0; gap:3px }
+.song-text strong { font-weight:550; font-size:16px }
+.song-text small { color:#b0c5e2; font-size:13px }
+#tracks svg { width:16px }
+@media(max-width:1050px) {
+  #music { --disc:36vw; --gap:8vw; --console:42vw }
+  .utilities { gap:4px }
+  .transport { padding:0 3% }
+  .music-home { bottom:12px }
+}
+@media(max-width:800px),(max-aspect-ratio:4/5) {
+  #music {
+    --disc:min(62vw,34svh,376px);
+    padding:max(26px,var(--safe-top)) 0 max(68px,calc(var(--safe-bottom) + 62px));
+    gap:clamp(16px,3svh,35px);
+  }
+  #music-title { font-size:min(16vw,8.1svh,98px) }
+  .studio { grid-template-columns:min(89vw,450px); gap:clamp(20px,3.6svh,44px); justify-items:center }
+  .turntable { width:var(--disc) }
+  .listener { left:-18%; width:45% }
+  .console { width:100%; text-align:center; }
+  .station { font-size:11px; justify-content:center }
+  .meters { height:14px }
+  .meters i { width:2px }
+  #track-title { font-size:clamp(26px,7.6vw,36px); margin:9px 0 4px }
+  #artist { font-size:14px }
+  #verses { font-size:14px; margin:12px 0 6px }
+  .transport { margin:0 auto 12px; max-width:340px }
+  #music-play { width:56px; height:56px }
+  .utilities { justify-content:space-between }
+  #music-status { width:100%; font-size:12px; text-align:left; padding-right:35px }
+  .music-home { width:37px; height:37px; min-width:37px; min-height:37px; bottom:max(12px,var(--safe-bottom)) }
+  #mini { padding:4px 5px; gap:0 }
+  #mini.over-games { top:max(6px,var(--safe-top)) }
+  .mini-disc { width:36px; height:36px }
+}
+@media(max-width:380px),(min-width:801px) and (max-width:880px) {
+  .utilities { font-size:13px; gap:1px }
+  .utilities button { gap:4px; min-width:34px }
+  #music-list { padding:0 4px }
+}
+@media(max-width:800px) and (max-height:730px) {
+  #music { --disc:min(56vw,30svh); gap:16px; padding-top:18px }
+  .studio { gap:18px }
+  .transport { margin-bottom:6px }
+  #music-play { width:52px; height:52px }
+}
+@media(max-height:530px) and (orientation:landscape) {
+  #music { --disc:30vw; padding-top:16px; gap:10px }
+  .studio { grid-template-columns:var(--disc) min(46vw,400px); gap:8vw }
+  .listener { left:-9% }
+  .station { display:none }
+  #track-title { margin:0; font-size:24px }
+  .utilities { justify-content:space-between }
+  #mini { padding:3px 5px }
+  #mini.over-games { top:4px }
+  #mini-name { display:none }
+}
+@media(max-width:800px) and (max-height:730px),(max-height:530px) and (orientation:landscape) {
+  #verses { height:3.75em; margin:4px 0 0; letter-spacing:normal }
+  #verse-lines p { min-height:3.75em; padding:0; display:grid; align-content:center; line-height:1.23 }
+}
+@media(prefers-reduced-motion:reduce) {
+  #verse-lines { transition:none }
+}
+@media(max-width:360px) and (max-height:610px) {
+  #music { padding-top:12px; gap:10px; --disc:min(52vw,27svh) }
+  .studio { gap:14px }
+}
+/* Keep the headphones on the same moving layer as the portrait. */
+.listening #boy { --listening-gear:url('art/headphones.svg') }
+
+#boy:is([data-pose="e"],[data-pose="ene"],[data-pose="ne"],[data-pose="ese"],[data-pose="se"]) {
+  --fit-gear:translateX(1.9%) scaleX(.84) rotate(-5deg);
+  --gear-front:inset(0 50% 0 0);
+}
+#boy:is([data-pose="w"],[data-pose="wnw"],[data-pose="sw"],[data-pose="wsw"],[data-pose="nw"],[data-pose="ssw"]) {
+  --fit-gear:translateX(-1.9%) scaleX(.84) rotate(5deg);
+  --gear-front:inset(0 0 0 50%);
+}
+#boy:is([data-pose="n"],[data-pose="nne"],[data-pose="party"]) { --gear-front:inset(100%) }
+#boy:is([data-pose="s"],[data-pose="sse"]) { --fit-gear:translateY(2%) scaleY(.91) }
+
+@media(max-width:480px) and (max-height:750px) {
+  #mini.over-hero { bottom:max(76px,calc(68px + var(--safe-bottom))) }
+  #mini.over-hero #mini-name { display:none }
+  #mini.over-hero .mini-disc { width:32px; height:32px }
+}
+@media(max-width:360px) and (max-height:610px) {
+  #mini.over-hero { bottom:max(68px,calc(62px + var(--safe-bottom))) }
+}
+@media(max-height:530px) and (max-width:635px) and (orientation:landscape) {
+  .utilities { font-size:12px; gap:2px }
+  .utilities button { min-width:32px; gap:3px }
+  #music-list { padding:0 2px }
+  .transport { padding:0 }
+  .transport button { width:36px; min-width:36px }
+}

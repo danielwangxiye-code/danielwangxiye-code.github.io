@@ -165,9 +165,10 @@
   window.addEventListener('pageshow',()=>{
     if(history.state?.returnToGames){
       projects.scrollIntoView({behavior:'instant'})
-      // WebKit may apply a late scroll reset if a game opened during smooth scrolling.
+      // WebKit can restore the old scroll position or initial #music anchor
+      // after pageshow. Recheck only on an actual return from a game.
       requestAnimationFrame(()=>requestAnimationFrame(()=>{
-        if(scrollY===0)projects.scrollIntoView({behavior:'instant'})
+        if(Math.abs(projects.getBoundingClientRect().top)>2)projects.scrollIntoView({behavior:'instant'})
       }))
       try{history.replaceState({...history.state,returnToGames:false},'')}catch{}
     }

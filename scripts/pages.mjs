@@ -7,7 +7,7 @@ import {Script} from 'node:vm'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const entry = ['index.html', 'style.css', 'sites.js', 'sky-effects.js', 'stars.js',
-  'clay.js', 'gallery.js', 'portfolio.js']
+  'clay.js', 'gallery.js', 'portfolio.js', 'music.css', 'music-demo.js', 'music.js']
 const licenses = ['art/OFL.txt', 'art/Kanit-OFL.txt']
 const mime = {
   '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8',

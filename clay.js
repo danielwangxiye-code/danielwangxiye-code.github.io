@@ -9,6 +9,10 @@
     .puppet { will-change:transform; filter:drop-shadow(0 8px 15px #00092345) }
     .floor { position:absolute; top:91.5%; left:21%; width:58%; height:9.5%; border-radius:100%;
       background:radial-gradient(ellipse, rgb(var(--clay-shadow, 69 138 255) / .44), transparent 69%); }
+    .puppet::after { clip-path:var(--gear-front,none) }
+    .puppet::before, .puppet::after { content:''; position:absolute; inset:-1.98% 5.5% 5.5%;
+      background:var(--listening-gear, none) center / contain no-repeat;
+      transform:var(--fit-gear, none); pointer-events:none }
     .burst { z-index:1; overflow:visible }
     .burst i { display:block; position:absolute; left:50%; top:44%; width:5%; aspect-ratio:1;
       background: url('art/clay-star.webp') center / contain no-repeat; }

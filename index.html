@@ -4,16 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#060e22">
-  <meta name="description" content="Daniel 的星空小站。逗逗我的黏土分身，再挑一款游戏和朋友开局。">
+  <meta name="description" content="Daniel 的星空小站。逗逗我的黏土分身，挑一款游戏和朋友开局，再听听我的歌单。">
   <title>Daniel</title>
   <link rel="icon" href="art/daniel.svg">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="music.css">
   <script defer src="sites.js"></script>
   <script defer src="sky-effects.js"></script>
   <script defer src="stars.js"></script>
   <script defer src="clay.js"></script>
   <script defer src="gallery.js"></script>
   <script defer src="portfolio.js"></script>
+  <script defer src="music-demo.js"></script>
+  <script defer src="music.js"></script>
 </head>
 <body>
   <div class="sky" aria-hidden="true"></div>
@@ -26,6 +29,7 @@
           <a href="#moods">表情</a>
           <a href="#about">关于我</a>
           <a href="#projects">游戏</a>
+          <a href="#music">音乐</a>
         </nav>
         <button id="play" type="button" aria-pressed="false" data-clay-ignore>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path class="start" d="M6.5 4.6q0-2.2 2-1l12 7.4q1.5 1 0 2l-12 7.4q-2 1.2-2-1Z"/><path class="stop" d="M5 6q0-1 1-1h12q1 0 1 1v12q0 1-1 1H6q-1 0-1-1Z"/></svg>
@@ -76,7 +80,77 @@
       </a>
       <div id="selected-game" role="status" class="sr"></div>
     </section>
+    <section id="music" data-playlist="https://zbwvhwnukpsnsitkugmz.supabase.co/storage/v1/object/public/daniel-fm/playlist.json" aria-labelledby="music-title">
+      <audio id="audio" preload="metadata"></audio>
+      <svg class="music-icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <path id="i-play" fill="currentColor" stroke="none" d="M6 4.4Q6 1.9 8.2 3.2L21 10.6Q23.2 12 21 13.4L8.2 20.8Q6 22.1 6 19.6Z"/>
+          <path id="i-pause" fill="currentColor" stroke="none" d="M5 4Q5 3 6 3H9Q10 3 10 4V20Q10 21 9 21H6Q5 21 5 20ZM14 4Q14 3 15 3H18Q19 3 19 4V20Q19 21 18 21H15Q14 21 14 20Z"/>
+          <path id="i-next" fill="currentColor" stroke="none" d="M3 5Q3 3 4.8 4.1L16 10.9Q17.7 12 16 13.1L4.8 19.9Q3 21 3 19ZM18 5a1.5 1.5 0 0 1 3 0v14a1.5 1.5 0 0 1-3 0Z"/>
+          <g id="i-vol"><path d="M3 9H7L12 5V19L7 15H3Z"/><path class="sound" d="M16 9a4.4 4.4 0 0 1 0 6M19 6a8.4 8.4 0 0 1 0 12"/></g>
+        </defs>
+      </svg>
+      <h2 id="music-title" class="silver" lang="en">Music</h2>
+      <div class="studio">
+        <button class="turntable" type="button" aria-label="播放唱片" data-toggle>
+          <span class="platter">
+            <span class="vinyl">
+              <span class="sticker"></span>
+            </span>
+            <span class="pin"></span>
+          </span>
+          <span class="arm"></span>
+          <span class="listener">
+            <span class="headset"></span>
+            <svg class="notes" viewBox="0 0 80 70" aria-hidden="true"><g fill="currentColor" stroke="none">
+              <path d="M13 39V9L43 3v28c0 8-16 12-16 3q0-7 12-7V13l-22 5v20c0 9-16 12-16 4q0-7 12-7Z"/>
+              <path d="M58 59V32q4 6 11 7t6 13q-4-7-13-7v15c0 8-15 11-15 3q0-6 11-6Z"/>
+            </g></svg>
+          </span>
+        </button>
+        <div class="console">
+          <div class="station"><span class="meters" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> DANIEL FM</div>
+          <div class="track-meta" aria-live="polite">
+            <h3 id="track-title"></h3>
+            <p id="artist"></p>
+          </div>
+          <div id="verses" aria-label="同步歌词"><div id="verse-lines"></div></div>
+          <div class="timeline">
+            <input type="range" id="seek" min="0" max="1" value="0" step="0.1" aria-label="播放进度">
+            <div class="times"><span id="elapsed">0:00</span><span id="duration">0:00</span></div>
+          </div>
+          <div class="transport">
+            <button id="music-shuffle" type="button" aria-pressed="false" aria-label="随机播放"><svg viewBox="0 0 24 24"><path d="M3 6h1q3 0 5 3l6 8q1 1 4 1h2m-3-3 3 3-3 3M3 18h1q3 0 5-3m5-6q2-3 5-3h2m-3-3 3 3-3 3"/></svg></button>
+            <button id="music-prev" type="button" aria-label="上一首"><svg viewBox="0 0 24 24"><use href="#i-next" transform="translate(24 0) scale(-1 1)"/></svg></button>
+            <button id="music-play" type="button" data-toggle aria-label="播放"><svg viewBox="0 0 24 24"><use href="#i-play"/><use href="#i-pause"/></svg></button>
+            <button id="music-next" type="button" aria-label="下一首"><svg viewBox="0 0 24 24"><use href="#i-next"/></svg></button>
+            <button id="music-repeat" type="button" aria-pressed="false" aria-label="单曲循环"><svg viewBox="0 0 24 24"><path d="m16 2 3 3-3 3m3-3H8a5 5 0 0 0-5 5v2m5 10-3-3 3-3m-3 3h11a5 5 0 0 0 5-5v-2"/><path class="once" d="m10.7 11 1.7-1.4v5"/></svg></button>
+          </div>
+          <div class="utilities">
+            <button type="button" id="mute" aria-label="静音" aria-pressed="false"><svg viewBox="0 0 24 24"><use href="#i-vol"/><path class="crossed" d="M16 10l5 5m-5 0 5-5"/></svg></button>
+            <input id="volume" aria-label="音量" type="range" min="0" max="100" value="70">
+            <button type="button" id="show-lyrics" aria-controls="verses" aria-pressed="true" aria-label="显示歌词"><span>词</span></button>
+            <button type="button" id="music-list" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h10M3 18h8M18 16v-6l3 1"/><ellipse cx="15.8" cy="17.5" rx="2.4" ry="1.9"/></svg>歌单</button>
+          </div>
+          <p id="music-status" role="status"></p>
+        </div>
+      </div>
+      <a class="music-home" href="#hello" aria-label="回到顶部"><svg viewBox="0 0 24 24"><path d="M12 21V3M4 11l8-8 8 8"/></svg></a>
+    </section>
   </main>
+  <div id="mini" role="group" aria-label="迷你播放器" hidden>
+    <a href="#music" aria-label="回到音乐"><span class="mini-disc"><span class="sticker"></span></span><span id="mini-name"></span></a>
+    <button type="button" data-toggle aria-label="暂停"><svg viewBox="0 0 24 24"><use href="#i-play"/><use href="#i-pause"/></svg></button>
+    <button type="button" id="mini-next" aria-label="下一首"><svg viewBox="0 0 24 24"><use href="#i-next"/></svg></button>
+    <button type="button" id="mini-hide" aria-label="收起迷你播放器"><svg viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></svg></button>
+  </div>
+  <dialog id="queue" aria-labelledby="queue-title">
+    <header><h3 id="queue-title">播放列表</h3><span id="track-count"></span>
+      <button type="button" id="close-queue" aria-label="关闭歌单"><svg viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></svg></button>
+    </header>
+    <div id="tracks"></div>
+  </dialog>
+
   <dialog id="album" aria-label="查看黏土表情">
     <div class="lightbox">
       <button class="close" aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
