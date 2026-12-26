@@ -17,6 +17,15 @@
     frame=document.createElement('iframe')
     frame.name='danielFiles'
     frame.title='狼人推理档案'
+    // Key events inside an iframe do not reach the parent dialog.
+    frame.addEventListener('load',event=>{
+      const doc=event.currentTarget.contentDocument
+      doc?.addEventListener('keydown',key=>{
+        if(key.key!=='Escape'||key.repeat||key.defaultPrevented||doc.querySelector('dialog[open]'))return
+        const back=doc.querySelector('[data-do="parent"]')
+        if(back){key.preventDefault();back.click()}
+      })
+    })
     if(portable)frame.srcdoc=new TextDecoder().decode(Uint8Array.from(atob(portable),ch=>ch.charCodeAt(0)))
     else frame.src='wolf-files.html'
     dialog.replaceChildren(frame)
@@ -30,6 +39,11 @@
     frame=null
     shelf.scrollIntoView({behavior:'instant',block:'start'})
     stack.querySelector('a[href]')?.focus({preventScroll:true})
+    // A history traversal may restore a partial scroll position after popstate.
+    requestAnimationFrame(()=>{
+      if(!dialog.open&&Math.abs(shelf.getBoundingClientRect().top)>2)
+        shelf.scrollIntoView({behavior:'instant',block:'start'})
+    })
   }
   function leave(){
     if(history.state?.solo)history.back()
