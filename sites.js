@@ -9,5 +9,10 @@ const sites = [
     id: 'mahjong', name: '麻将', cover: 'art/jade.webp',
     url: 'https://chuanma-table-826315.danielwangxiye.chatgpt.site/',
     color: '#6ef9df'
+  },
+  {
+    id: 'jewel-voyage', name: '宝石航路', cover: 'art/jewel-voyage.webp',
+    url: 'https://jewel-voyage-53827.danielwangxiye.chatgpt.site/',
+    color: '#ffd58b'
   }
 ]

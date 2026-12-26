@@ -7,7 +7,8 @@
 <p align="center">
   <a href="https://danielwangxiye-code.github.io/"><strong>逛逛我的主页</strong></a>　·
   <a href="https://moonveil-wolves.danielwangxiye.chatgpt.site/">狼人杀</a>　·
-  <a href="https://chuanma-table-826315.danielwangxiye.chatgpt.site/">麻将</a>
+  <a href="https://chuanma-table-826315.danielwangxiye.chatgpt.site/">麻将</a>　·
+  <a href="https://jewel-voyage-53827.danielwangxiye.chatgpt.site/">宝石航路</a>
 </p>
 
 欢迎来到我的星空小站。移动鼠标，我的黏土分身会跟着你做鬼脸。用手机也可以戳戳他的鼻尖，摸摸他的头发。
