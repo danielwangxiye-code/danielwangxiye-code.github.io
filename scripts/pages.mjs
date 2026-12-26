@@ -7,7 +7,7 @@ import {Script} from 'node:vm'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const entry = ['index.html', 'style.css', 'sites.js', 'sky-effects.js', 'stars.js',
-  'clay.js', 'gallery.js', 'portfolio.js', 'music.css', 'music-demo.js', 'music.js', 'collection.js', 'favorites.js', 'favorites.css']
+  'clay.js', 'gallery.js', 'solo.js', 'wolf-files.html', 'portfolio.js', 'music.css', 'music-demo.js', 'music.js', 'collection.js', 'favorites.js', 'favorites.css']
 const licenses = ['art/OFL.txt', 'art/Kanit-OFL.txt']
 const mime = {
   '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8',
@@ -54,10 +54,16 @@ export function publicFiles(from) {
     if (!files.has(target)) throw Error('Missing local target: ' + target)
   }
   const games = files.get('sites.js').toString('utf8')
-  for (const id of ['werewolf','mahjong']) {
+  for (const id of ['werewolf','mahjong','jewel-voyage','wolf-files']) {
     if (!games.includes("id: '" + id + "'")) throw Error('Missing game: ' + id)
   }
-  if ([...games.matchAll(/\burl:\s*['"]https:\/\/[^'"]+['"]/g)].length < 2) throw Error('Missing game URLs')
+  if ([...games.matchAll(/\burl:\s*['"]https:\/\/[^'"]+['"]/g)].length < 3) throw Error('Missing game URLs')
+  const solo = files.get('wolf-files.html').toString('utf8')
+  if (!games.includes("url: '#wolf-files'") || !html.includes('src="solo.js"') ||
+      !solo.includes('狼人推理档案') || !solo.includes('两名守夜人')) throw Error('Incomplete Wolf Files entry')
+  const gameCode = solo.match(/<script>([\s\S]+?)<\/script>/)
+  if (!gameCode) throw Error('Missing Wolf Files code')
+  new Script(gameCode[1], {filename:'wolf-files.html'})
   return files
 }
 

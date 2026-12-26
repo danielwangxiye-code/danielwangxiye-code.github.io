@@ -14,5 +14,10 @@ const sites = [
     id: 'jewel-voyage', name: '宝石航路', cover: 'art/jewel-voyage.webp',
     url: 'https://jewel-voyage-53827.danielwangxiye.chatgpt.site/',
     color: '#ffd58b'
+  },
+  {
+    id: 'wolf-files', name: '狼人推理档案', cover: 'art/wolf-files.webp',
+    url: '#wolf-files',
+    color: '#ffac85'
   }
 ]

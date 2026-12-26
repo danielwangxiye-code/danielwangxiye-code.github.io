@@ -532,3 +532,9 @@ figcaption { margin-top:min(3vh,30px); display:flex; justify-content:space-betwe
 }
 .paused *, .paused *::before, .paused *::after { animation-play-state:paused !important }
 [hidden] { display:none !important }
+
+/* 006 · local solo game */
+.solo-room[open] {position:fixed;inset:0;margin:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:#090f13;border:0;overflow:hidden}
+.solo-room::backdrop {background:#090f13}
+.solo-room iframe {width:100%;height:100%;display:block;border:0}
+#cards .card:nth-child(4) .label {font-family:"Songti SC","STSong","Noto Serif CJK SC",serif}

@@ -12,6 +12,24 @@
   const saved = sites.findIndex(s => s.id === history.state?.site)
   let selected = Math.max(0,saved), position = selected, goal = selected
   let animation = 0, gesture = null, blockTap = false
+  let writtenAt = -Infinity, pendingState = 0
+
+  // Reduced-motion key repeats can finish several turns in one frame.
+  // Keep the visual update synchronous and coalesce only history writes.
+  function remember(immediate = false) {
+    if (pendingState) clearTimeout(pendingState)
+    pendingState = 0
+    if (history.state?.site === sites[selected].id) return
+    const delay = 145 - (performance.now() - writtenAt)
+    if (!immediate && delay > 0) {
+      pendingState = setTimeout(() => remember(true), delay)
+      return
+    }
+    try {
+      history.replaceState({...history.state, site:sites[selected].id},'')
+      writtenAt = performance.now()
+    } catch {}
+  }
 
   const cards = sites.map((site,i) => {
     const card = document.createElement('a')
@@ -41,6 +59,9 @@
       if (i !== selected) {
         e.preventDefault()
         go(position+distance(i,position))
+      } else {
+        // Flush before entering the game, even on an immediate second tap.
+        remember(true)
       }
     })
     const page = document.createElement('button')
@@ -109,9 +130,7 @@
     if (moveFocus) cards[selected].card.focus({preventScroll:true})
     status.textContent = sites[selected].name + '，第' + (selected+1) + '项，共' + count + '项'
     // A history-entry key survives Back without adding a page for each selection.
-    if (history.state?.site !== sites[selected].id) {
-      try { history.replaceState({...history.state, site:sites[selected].id},'') } catch {}
-    }
+    remember()
   }
 
   function go(target) {
