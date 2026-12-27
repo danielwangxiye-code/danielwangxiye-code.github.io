@@ -10,12 +10,15 @@
   <a href="https://chuanma-table-826315.danielwangxiye.chatgpt.site/">麻将</a>　·
   <a href="https://jewel-voyage-53827.danielwangxiye.chatgpt.site/">宝石航路</a>　·
   <a href="https://danielwangxiye-code.github.io/#wolf-files">狼人推理档案</a>　·
-  <a href="https://danielwangxiye-code.github.io/#stellar-survivor">星际幸存者</a>
+  <a href="https://danielwangxiye-code.github.io/#stellar-survivor">星际幸存者</a>　·
+  <a href="https://rift-detectives-1317.danielwangxiye.chatgpt.site/">时隙侦探社</a>
 </p>
 
 欢迎来到我的星空小站。移动鼠标，我的黏土分身会跟着你做鬼脸。用手机也可以戳戳他的鼻尖，摸摸他的头发。
 
 在「表情」里可以翻看和下载全部 35 张动作图。想和朋友玩一局，就到「游戏」里挑一张画片吧！
+
+想和朋友推理？[《时隙侦探社》](https://rift-detectives-1317.danielwangxiye.chatgpt.site/)支持 2–4 人联机。你们身处同一座庄园的四个年代，靠电报和共用案板，一起查清第十三间房的秘密。
 
 一个人也能玩。驾驶[《星际幸存者》](https://danielwangxiye-code.github.io/stellar-survivor.html)里的星舰，穿过弹幕、救援同伴、升级武器，迎战三片星区的首领。
 

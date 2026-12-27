@@ -54,10 +54,10 @@ export function publicFiles(from) {
     if (!files.has(target)) throw Error('Missing local target: ' + target)
   }
   const games = files.get('sites.js').toString('utf8')
-  for (const id of ['werewolf','mahjong','jewel-voyage','wolf-files','stellar-survivor']) {
+  for (const id of ['werewolf','mahjong','jewel-voyage','wolf-files','stellar-survivor','rift-detectives']) {
     if (!games.includes("id: '" + id + "'")) throw Error('Missing game: ' + id)
   }
-  if ([...games.matchAll(/\burl:\s*['"]https:\/\/[^'"]+['"]/g)].length < 3) throw Error('Missing game URLs')
+  if ([...games.matchAll(/\burl:\s*['"]https:\/\/[^'"]+['"]/g)].length < 4) throw Error('Missing game URLs')
   const solo = files.get('wolf-files.html').toString('utf8')
   if (!games.includes("url: '#wolf-files'") || !html.includes('src="solo.js"') ||
       !solo.includes('狼人推理档案') || !solo.includes('两名守夜人')) throw Error('Incomplete Wolf Files entry')

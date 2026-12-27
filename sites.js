@@ -24,5 +24,10 @@ const sites = [
     id: 'stellar-survivor', name: '星际幸存者', cover: 'art/stellar-survivor.webp',
     url: '#stellar-survivor',
     color: '#6de5ff'
+  },
+  {
+    id: 'rift-detectives', name: '时隙侦探社', cover: 'art/rift-detectives.webp',
+    url: 'https://rift-detectives-1317.danielwangxiye.chatgpt.site/',
+    color: '#efcd91'
   }
 ]
