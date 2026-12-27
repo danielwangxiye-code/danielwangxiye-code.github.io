@@ -19,5 +19,10 @@ const sites = [
     id: 'wolf-files', name: '狼人推理档案', cover: 'art/wolf-files.webp',
     url: '#wolf-files',
     color: '#ffac85'
+  },
+  {
+    id: 'stellar-survivor', name: '星际幸存者', cover: 'art/stellar-survivor.webp',
+    url: '#stellar-survivor',
+    color: '#6de5ff'
   }
 ]
